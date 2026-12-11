@@ -1,7 +1,7 @@
-# Ruby 4.0.10 + Ruby/Tk のインストールガイド（Windows）
+# Ruby 4.0.10 + Ruby/Tk インストールガイド（Windows）
 
 作成日：2026年11月4日
-更新日：2026年11月30日
+更新日：2026年12月11日
 
 Tk は、ウィンドウ、ボタン、文字入力欄などの GUI（グラフィカルユーザーインターフェース）を作るためのツールキットです。Tcl というプログラミング言語と組み合わせて開発されており、Ruby から Tk を使うためのライブラリを Ruby/Tk といいます。Ruby/Tk は `tk` という名前の gem として配布されています。
 ここでは Windows に Ruby+Devkit 4.0.10-1（x64）をインストールし、 `tk` gem を導入して、ウィンドウを表示するまでの手順を説明します。
@@ -17,7 +17,7 @@ Ruby 3.2 向けの旧ガイドで扱った `gem install tk` のビルド失敗�
 
 ## 1. インストーラーをダウンロードする
 
-[RubyInstaller for Windows のダウンロードページ](https://rubyinstaller.org/downloads/)を開き、**WITH DEVKIT** の **Ruby+Devkit 4.0.10-1 (x64)** をダウンロードしてください。これは2026年11月30日時点の掲載版です。以降は、セキュリティ修正を含む Ruby 4.0 系の最新安定版を選び、本文のバージョン番号を読み替えてください。別系列に変更する場合は、Ruby/Tk の対応状況も確認してください。
+[RubyInstaller for Windows のダウンロードページ](https://rubyinstaller.org/downloads/)を開き、**WITH DEVKIT** の **Ruby+Devkit 4.0.10-1 (x64)** をダウンロードしてください。これは2026年12月11日時点の掲載版です。以降は、セキュリティ修正を含む Ruby 4.0 系の最新安定版を選び、本文のバージョン番号を読み替えてください。別系列に変更する場合は、Ruby/Tk の対応状況も確認してください。
 
 ![RubyInstaller のダウンロードページ。WITH DEVKIT の Ruby+Devkit 4.0.10-1 (x64) を選択](<image/fig01.png>)
 
@@ -141,7 +141,7 @@ where gem
 
 ## 5. tk gem をインストールする
 
-まず RubyGems のバージョンを確認します。`gem -v` が表示するのは、`tk` gem ではなく、パッケージ管理ツール RubyGems 自体のバージョンです。最新の公開版は [RubyGems の rubygems-update ページ](https://rubygems.org/gems/rubygems-update)で確認できます。2026年11月30日時点では **4.1.1** です。更新が必要な場合は `gem update --system` を実行し、再度バージョンを確認してください。
+まず RubyGems のバージョンを確認します。`gem -v` が表示するのは、`tk` gem ではなく、パッケージ管理ツール RubyGems 自体のバージョンです。最新の公開版は [RubyGems の rubygems-update ページ](https://rubygems.org/gems/rubygems-update)で確認できます。2026年12月11日時点では **4.1.2** です。更新が必要な場合は `gem update --system` を実行し、再度バージョンを確認してください。
 
 ```bat
 gem -v
@@ -157,7 +157,7 @@ gem install tk
 
 ビルドには少し時間がかかることがあります。エラーなく終了し、`Successfully installed tk-...` と表示されればインストール成功です。
 
-2026年11月30日時点の [RubyGems の公開情報](https://rubygems.org/gems/tk)では、最新版は **0.6.0** です。インストールされたバージョンを確認するには以下のコマンドを実行します。
+2026年12月11日時点の [RubyGems の公開情報](https://rubygems.org/gems/tk)では、最新版は **0.6.0** です。インストールされたバージョンを確認するには以下のコマンドを実行します。
 
 ```bat
 gem list --local tk
@@ -223,7 +223,7 @@ Ruby 4.0.10 が選ばれていることと、その Ruby に `tk` がインス�
 
 ### ネイティブ拡張のビルドに失敗する
 
-`Failed to build gem native extension` はビルド失敗の総称です。その直前のエラーと、表示された `mkmf.log` や `gem_make.out` の保存先を確認してください。
+`Failed to build gem native extension` はビルドが失敗したことを示しています。その直前のエラーと、表示された `mkmf.log` や `gem_make.out` の保存先を確認してください。
 
 - `make` や C コンパイラが見つからない場合は、`ridk install` の `3` が正常に完了しているか確認します。
 - Tcl/Tk のヘッダーやライブラリが見つからない場合は、使用中の Ruby が `x64-mingw-ucrt` であることを確認し、同じ Ruby のコマンドプロンプトで次を実行します。
